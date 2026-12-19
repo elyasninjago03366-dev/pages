@@ -52,7 +52,86 @@
 
     /* Ultra-subtle top architectural spotlight */
     .top-radial-light {
-      background: radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.075), transparent 72%);
+      background: radial-gradient(ellipse 75% 42% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 72%);
+    }
+
+    /* Tasteful Ambient Aurora Drift Keyframes */
+    @keyframes auroraDrift1 {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate3d(-36px, 24px, 0) scale(1.07);
+        opacity: 1;
+      }
+    }
+
+    @keyframes auroraDrift2 {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate3d(40px, -28px, 0) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes auroraDrift3 {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(-24px, -20px, 0) scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    @keyframes dotMatrixDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(-12px, 12px, 0);
+      }
+    }
+
+    .aurora-orb-1 {
+      animation: auroraDrift1 18s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .aurora-orb-2 {
+      animation: auroraDrift2 22s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .aurora-orb-3 {
+      animation: auroraDrift3 24s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Corner subtle dot-matrix with radial fade */
+    .corner-dot-mask {
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 88% 12%, black 5%, transparent 72%);
+      mask-image: radial-gradient(ellipse 80% 75% at 88% 12%, black 5%, transparent 72%);
+    }
+
+    .corner-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+      background-size: 22px 22px;
+      animation: dotMatrixDrift 20s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Subtle CSS Film Grain / Noise Overlay */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      opacity: 0.03;
     }
 
     /* Hairline editorial surface */
@@ -135,11 +214,27 @@
 </head>
 <body class="selection:bg-white/20 selection:text-white">
 
-  <!-- Ultra-subtle top ambient glow -->
-  <div class="fixed inset-0 pointer-events-none z-0 top-radial-light"></div>
+  <!-- Tasteful Ambient Background System -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Top Architectural Light -->
+    <div class="absolute inset-0 top-radial-light"></div>
+
+    <!-- Ambient Aurora Orbs (Indigo, Slate-Blue, Whisper Emerald) -->
+    <div class="aurora-orb-1 absolute -top-32 right-[12%] w-[560px] h-[480px] rounded-full bg-[#4F46E5]/[0.12] blur-[135px]"></div>
+    <div class="aurora-orb-2 absolute top-[28%] -left-28 w-[500px] h-[440px] rounded-full bg-[#0EA5E9]/[0.08] blur-[135px]"></div>
+    <div class="aurora-orb-3 absolute top-[58%] right-[18%] w-[460px] h-[420px] rounded-full bg-[#10B981]/[0.06] blur-[140px]"></div>
+
+    <!-- Subtle Hero Top-Corner Dot Matrix -->
+    <div class="absolute top-0 right-0 w-[480px] h-[400px] max-w-full opacity-[0.15] corner-dot-mask overflow-hidden">
+      <div class="absolute -inset-6 corner-dot-pattern"></div>
+    </div>
+  </div>
+
+  <!-- Subtle CSS Grain Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-[1] noise-overlay"></div>
 
   <!-- Minimalist Sticky Navbar -->
-  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090B]/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090B]/75 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Brand Mark -->
       <a href="#" class="flex items-center gap-2.5 text-[#FAFAFA] group">
@@ -161,7 +256,7 @@
       </nav>
 
       <!-- Single Sleek White Pill CTA -->
-      <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFA] text-[#09090B] hover:bg-zinc-200 transition-colors active:scale-[0.98]">
+      <a href="https://t.me/elyasninjago" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold bg-[#FAFAFA] text-[#09090B] hover:bg-zinc-200 transition-colors active:scale-[0.98]">
         شروع گفتگو
       </a>
     </div>
@@ -169,9 +264,9 @@
 
   <main class="relative z-10">
 
-    <!-- 1. Hero Section + Interactive Telegram Phone Mockup -->
+    <!-- 1. Hero Section + Sleek iPhone-Proportioned Interactive Mockup -->
     <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
         <!-- Hero Editorial Copy -->
         <div class="lg:col-span-6 space-y-6">
@@ -190,14 +285,14 @@
             <span>طراحی ربات‌های سریع و اختصاصی تلگرام</span>
           </h1>
 
-          <!-- Refined Subheadline -->
+          <!-- Refined Subheadline (Clean BiDi) -->
           <p class="text-[15px] sm:text-base text-zinc-400 max-w-xl leading-[1.8]">
             ساخت ربات‌های فروشگاهی، ثبت آگهی و اتوماسیون روی زیرساخت لبه
             <span dir="ltr" class="inline-block text-zinc-200 font-medium mx-0.5">Cloudflare Workers</span>
             با آپتایم
             <span dir="ltr" class="inline-block text-zinc-200 font-mono text-sm mx-0.5">99.99%</span>
             و پاسخ‌گویی در کمتر از
-            <span dir="ltr" class="inline-block text-zinc-200 font-mono text-sm mx-0.5">&lt; 30ms</span>
+            <span dir="ltr" class="inline-block font-medium text-zinc-200 mx-0.5">30ms</span>
             بدون نیاز به سرورهای پرهزینه.
           </p>
 
@@ -210,7 +305,7 @@
               </svg>
             </a>
 
-            <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-zinc-200 editorial-glass hover:bg-white/[0.06] hover:border-white/[0.15] transition-all active:scale-[0.98]">
+            <a href="https://t.me/elyasninjago" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-zinc-200 editorial-glass hover:bg-white/[0.06] hover:border-white/[0.15] transition-all active:scale-[0.98]">
               <span>شروع گفتگو در تلگرام</span>
               <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
@@ -221,7 +316,7 @@
           <!-- Architectural Metric Row -->
           <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] max-w-md">
             <div>
-              <div dir="ltr" class="inline-block font-mono text-sm sm:text-base font-medium text-[#FAFAFA]">&lt; 30ms</div>
+              <div dir="ltr" class="inline-block font-mono text-sm sm:text-base font-medium text-[#FAFAFA]">~30ms</div>
               <div class="text-xs text-zinc-500 mt-0.5">تاخیر پاسخ وب‌هوک</div>
             </div>
             <div>
@@ -235,11 +330,11 @@
           </div>
         </div>
 
-        <!-- Interactive Telegram Bot Phone Mockup -->
-        <div class="lg:col-span-6 flex flex-col items-center">
+        <!-- Taller iPhone-Proportioned Interactive Mockup -->
+        <div class="lg:col-span-6 flex flex-col items-center relative">
 
           <!-- 3 Clickable Tab Pills Above Mockup -->
-          <div role="tablist" aria-label="پیش‌نمایش زنده ربات تلگرام" class="inline-flex items-center p-1 rounded-full bg-[#111113] border border-white/[0.08] mb-5">
+          <div role="tablist" aria-label="پیش‌نمایش زنده ربات تلگرام" class="inline-flex items-center p-1 rounded-full bg-[#111113]/90 border border-white/[0.08] mb-5 relative z-10 backdrop-blur-md">
             <button type="button" role="tab" aria-selected="true" data-tab="shop" class="mockup-tab px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-[#FAFAFA] text-[#09090B]">
               فروشگاه
             </button>
@@ -251,50 +346,95 @@
             </button>
           </div>
 
-          <!-- Realistic Dark-Mode Telegram Phone Shell -->
-          <div class="w-full max-w-[390px] rounded-[34px] bg-[#111113] border border-white/[0.1] p-2.5 shadow-2xl shadow-black/90">
-            <div class="rounded-[26px] bg-[#09090B] border border-white/[0.06] overflow-hidden flex flex-col">
+          <!-- Phone Wrapper with Soft Radial Spotlight Halo Behind -->
+          <div class="relative w-full max-w-[330px] flex flex-col items-center">
+            <!-- Soft Spotlight Halo Behind Phone -->
+            <div class="absolute -inset-10 rounded-full pointer-events-none -z-10 blur-3xl" style="background: radial-gradient(circle at 50% 48%, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.08) 46%, transparent 72%);"></div>
 
-              <!-- Telegram Top Header -->
-              <div class="bg-[#111113] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-white/[0.07] border border-white/[0.12] flex items-center justify-center text-xs font-mono font-semibold text-[#FAFAFA]">
-                    E
+            <!-- Metallic iPhone Outer Shell -->
+            <div class="w-full rounded-[40px] bg-gradient-to-b from-[#1E1E22] via-[#131316] to-[#0D0D10] border border-white/15 ring-1 ring-inset ring-white/[0.06] p-[9px] shadow-[0_28px_75px_-15px_rgba(0,0,0,0.95)]">
+              <div class="rounded-[31px] bg-[#09090B] border border-white/[0.07] overflow-hidden flex flex-col">
+
+                <!-- iPhone Status Bar + Dynamic Island -->
+                <div dir="ltr" class="bg-[#111113] px-5 pt-2.5 pb-1.5 flex items-center justify-between select-none">
+                  <span class="font-mono text-[10px] font-medium text-zinc-300 w-10">14:20</span>
+
+                  <!-- Minimal Dark Dynamic Island Pill -->
+                  <div class="w-[84px] h-[22px] rounded-full bg-[#040406] border border-white/[0.08] flex items-center justify-end px-2 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-[#15151C] ring-1 ring-white/[0.08]"></span>
                   </div>
-                  <div>
-                    <div id="mockupBotTitle" class="text-xs font-semibold text-[#FAFAFA]">ربات فروشگاهی اختصاصی</div>
-                    <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                      <span id="mockupBotSubtitle">ربات فعال</span>
+
+                  <!-- Minimal Signal & Battery Indicators -->
+                  <div class="w-10 flex items-center justify-end gap-1.5 text-zinc-300">
+                    <svg class="w-3 h-3" viewBox="0 0 16 12" fill="currentColor">
+                      <rect x="1" y="8" width="2" height="4" rx="0.5" />
+                      <rect x="5" y="6" width="2" height="6" rx="0.5" />
+                      <rect x="9" y="3.5" width="2" height="8.5" rx="0.5" />
+                      <rect x="13" y="1" width="2" height="11" rx="0.5" />
+                    </svg>
+                    <svg class="w-4 h-3" viewBox="0 0 22 12" fill="none">
+                      <rect x="0.75" y="1.25" width="17.5" height="9.5" rx="2.25" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                      <rect x="2.5" y="3" width="12.5" height="6" rx="1" fill="currentColor" />
+                      <path d="M19.5 4.2v3.6c.7-.3 1.2-1 1.2-1.8s-.5-1.5-1.2-1.8z" fill="currentColor" fill-opacity="0.6" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Telegram Top App Header -->
+                <div class="bg-[#111113] border-b border-white/[0.07] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-white/[0.07] border border-white/[0.12] flex items-center justify-center text-xs font-mono font-semibold text-[#FAFAFA] shrink-0">
+                      E
+                    </div>
+                    <div class="min-w-0">
+                      <div id="mockupBotTitle" class="text-[12px] font-semibold text-[#FAFAFA] truncate">ربات فروشگاهی اختصاصی</div>
+                      <div class="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+                        <span dir="ltr" class="inline-block font-mono truncate">@demo_shop_test_bbot</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <span dir="ltr" class="inline-block font-mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">
-                  bot
-                </span>
-              </div>
-
-              <!-- Telegram Chat Area -->
-              <div id="mockupChatViewport" class="p-3.5 min-h-[370px] flex flex-col justify-between gap-3 bg-[#09090B]">
-                <!-- Dynamic tab content injected cleanly by JS -->
-              </div>
-
-              <!-- Telegram Composer Bar -->
-              <div class="bg-[#111113] border-t border-white/[0.07] px-3.5 py-2.5 flex items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-1 rounded-lg bg-white/[0.06] border border-white/[0.08] text-[11px] font-medium text-zinc-300">
-                    منو
+                  <span dir="ltr" class="inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-zinc-400 shrink-0">
+                    bot
                   </span>
-                  <span id="mockupFeedbackText" class="text-[11px] text-zinc-500">پیام یا دستور را بنویسید...</span>
                 </div>
-                <span class="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center text-zinc-400">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </div>
 
+                <!-- Taller Telegram Chat Viewport (min-h-[430px]) -->
+                <div id="mockupChatViewport" class="p-3.5 min-h-[430px] flex flex-col justify-between gap-3 bg-[#09090B]">
+                  <!-- Dynamic tab content injected by JS -->
+                </div>
+
+                <!-- Telegram Composer Bar -->
+                <div class="bg-[#111113] border-t border-white/[0.07] px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-[10.5px] font-medium text-zinc-300 shrink-0">
+                      منو
+                    </span>
+                    <span id="mockupFeedbackText" class="text-[10.5px] text-zinc-500 truncate">پیام یا دستور را بنویسید...</span>
+                  </div>
+                  <span class="w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- iPhone Bottom Home Indicator -->
+                <div class="bg-[#111113] pt-1 pb-2 flex justify-center">
+                  <span class="w-24 h-1 rounded-full bg-white/20"></span>
+                </div>
+
+              </div>
             </div>
+
+            <!-- Crisp Small Live Test Button Below Mockup -->
+            <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-zinc-200 editorial-glass hover:bg-white/[0.08] hover:border-white/[0.18] transition-all active:scale-[0.98]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+              <span>تست زنده ربات</span>
+              <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
           </div>
 
         </div>
@@ -353,15 +493,15 @@
               </div>
             </div>
 
-            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between">
-              <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
                 <span>مشاهده دمو زنده</span>
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
               </a>
-              <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
-                <span dir="ltr" class="inline-block">@YourDemoBot</span>
+              <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] sm:text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
+                <span dir="ltr" class="inline-block">@demo_shop_test_bbot</span>
               </a>
             </div>
           </div>
@@ -400,15 +540,15 @@
               </div>
             </div>
 
-            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between">
-              <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
+            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+              <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
                 <span>مشاهده دمو زنده</span>
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
               </a>
-              <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
-                <span dir="ltr" class="inline-block">@YourDemoBot</span>
+              <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] sm:text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
+                <span dir="ltr" class="inline-block">@demo_shop_test_bbot</span>
               </a>
             </div>
           </div>
@@ -434,14 +574,14 @@
               </p>
 
               <div class="pt-2 flex flex-wrap items-center gap-4">
-                <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
+                <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:text-zinc-300 transition-colors">
                   <span>تست قابلیت‌های هوشمند</span>
                   <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
                   </svg>
                 </a>
-                <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
-                  <span dir="ltr" class="inline-block">@YourDemoBot</span>
+                <a href="https://t.me/demo_shop_test_bbot" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] sm:text-xs font-mono text-zinc-300 hover:border-white/[0.2] transition-colors">
+                  <span dir="ltr" class="inline-block">@demo_shop_test_bbot</span>
                 </a>
               </div>
             </div>
@@ -465,7 +605,7 @@
                   </div>
                   <div class="flex items-center justify-between rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5">
                     <span class="text-xs text-zinc-300">میزبانی بدون قطعی روی لبه</span>
-                    <span dir="ltr" class="inline-block font-mono text-[11px] text-zinc-400">&lt; 30ms</span>
+                    <span dir="ltr" class="inline-block font-mono text-[11px] text-zinc-400">~30ms</span>
                   </div>
                 </div>
               </div>
@@ -634,7 +774,7 @@
             </div>
 
             <!-- One High-Contrast White CTA Button -->
-            <a id="telegramOrderLink" href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-[#FAFAFA] text-[#09090B] hover:bg-zinc-200 transition-all active:scale-[0.98]">
+            <a id="telegramOrderLink" href="https://t.me/elyasninjago" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-[#FAFAFA] text-[#09090B] hover:bg-zinc-200 transition-all active:scale-[0.98]">
               <span>ارسال سفارش در تلگرام</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
@@ -709,7 +849,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <div class="flex items-center gap-2.5">
         <span>ارتباط مستقیم در تلگرام:</span>
-        <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-300 hover:text-[#FAFAFA] transition-colors">
+        <a href="https://t.me/elyasninjago" target="_blank" rel="noopener" class="font-mono text-zinc-300 hover:text-[#FAFAFA] transition-colors">
           <span dir="ltr" class="inline-block">@elyasninjago</span>
         </a>
       </div>
@@ -748,13 +888,11 @@
       const tabButtons = Array.from(document.querySelectorAll('.mockup-tab'));
       const chatViewport = document.getElementById('mockupChatViewport');
       const botTitleEl = document.getElementById('mockupBotTitle');
-      const botSubtitleEl = document.getElementById('mockupBotSubtitle');
       const feedbackTextEl = document.getElementById('mockupFeedbackText');
 
       const mockupTabsData = {
         shop: {
           title: 'ربات فروشگاهی اختصاصی',
-          subtitle: 'ربات آنلاین',
           html: `
             <div class="panel-enter space-y-3">
               <div class="flex justify-center">
@@ -763,53 +901,61 @@
 
               <!-- User message -->
               <div class="flex justify-start">
-                <div class="max-w-[80%] rounded-2xl rounded-tr-sm bg-white/[0.08] border border-white/[0.08] px-3.5 py-2 text-xs text-zinc-100">
+                <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-white/[0.08] border border-white/[0.08] px-3 py-2 text-[11.5px] text-zinc-100">
                   کد تخفیف <span dir="ltr" class="inline-block font-mono">OFF20</span> روی سبد خرید اعمال شد
-                  <div class="text-[10px] text-zinc-400 mt-1 text-left" dir="ltr">14:20</div>
+                  <div class="text-[9.5px] text-zinc-400 mt-1 text-left" dir="ltr">14:19</div>
                 </div>
               </div>
 
               <!-- Bot message -->
               <div class="flex justify-end">
-                <div class="w-full max-w-[92%] space-y-1.5">
-                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3.5 text-xs text-zinc-300 space-y-2.5">
-                    <div class="font-semibold text-[#FAFAFA] flex items-center justify-between">
+                <div class="w-full max-w-[95%] space-y-1.5">
+                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3 text-[11.5px] text-zinc-300 space-y-2.5">
+                    <div class="font-semibold text-[#FAFAFA] flex items-center justify-between gap-2">
                       <span>فاکتور نهایی سبد خرید</span>
                       <span dir="ltr" class="inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-zinc-300">OFF20</span>
                     </div>
-                    <div class="space-y-1 text-[11px] text-zinc-400 border-y border-white/[0.06] py-2">
-                      <div class="flex justify-between">
+                    <div class="space-y-1.5 text-[11px] text-zinc-400 border-y border-white/[0.06] py-2">
+                      <div class="flex justify-between gap-2">
                         <span>هودی مشکی مینیمال</span>
-                        <span class="text-zinc-200">۱,۲۵۰,۰۰۰ ت</span>
+                        <span class="text-zinc-200 shrink-0">۱,۲۵۰,۰۰۰ ت</span>
                       </div>
-                      <div class="flex justify-between">
+                      <div class="flex justify-between gap-2">
                         <span>کلاه کپ کتان</span>
-                        <span class="text-zinc-200">۴۵۰,۰۰۰ ت</span>
+                        <span class="text-zinc-200 shrink-0">۴۵۰,۰۰۰ ت</span>
                       </div>
-                      <div class="flex justify-between text-zinc-400">
+                      <div class="flex justify-between gap-2 text-zinc-400">
                         <span>تخفیف ۲۰ درصد</span>
-                        <span class="text-zinc-300">۳۴۰,۰۰۰− ت</span>
+                        <span class="text-zinc-300 shrink-0">۳۴۰,۰۰۰− ت</span>
                       </div>
                     </div>
                     <div class="flex items-center justify-between text-xs font-semibold text-[#FAFAFA]">
                       <span>قابل پرداخت</span>
                       <span>۱,۳۶۰,۰۰۰ تومان</span>
                     </div>
-                    <div class="text-[10px] text-zinc-500 text-left" dir="ltr">14:20</div>
+                    <div class="text-[9.5px] text-zinc-500 text-left" dir="ltr">14:20</div>
                   </div>
 
                   <!-- Inline Telegram Keyboard -->
                   <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-action="در حال انتقال به درگاه امن..." class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
+                    <button type="button" data-action="در حال انتقال به درگاه امن..." class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[10.5px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
                       پرداخت آنلاین
                     </button>
-                    <button type="button" data-action="تصویر فیش واریزی را ارسال کنید" class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[11px] font-medium text-zinc-300 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="تصویر فیش واریزی را ارسال کنید" class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[10.5px] font-medium text-zinc-300 transition-all active:scale-[0.98]">
                       ارسال فیش واریزی
                     </button>
-                    <button type="button" data-action="ویرایش اقلام سبد خرید" class="mockup-inline-btn col-span-2 py-2 px-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[11px] font-medium text-zinc-400 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="ویرایش اقلام سبد خرید" class="mockup-inline-btn col-span-2 py-2 px-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[10.5px] font-medium text-zinc-400 transition-all active:scale-[0.98]">
                       بازگشت به فروشگاه
                     </button>
                   </div>
+                </div>
+              </div>
+
+              <!-- Subtle Bot Status Note -->
+              <div class="flex justify-end">
+                <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] px-3 py-2 text-[10.5px] text-zinc-300 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+                  <span>سفارش شما با کد <span dir="ltr" class="inline-block font-mono text-zinc-200">#ORD-924</span> ثبت موقت شد.</span>
                 </div>
               </div>
             </div>
@@ -818,56 +964,63 @@
 
         ads: {
           title: 'ربات ثبت آگهی خودکار',
-          subtitle: 'ربات آنلاین',
           html: `
             <div class="panel-enter space-y-3">
               <div class="flex justify-center">
                 <span class="px-2.5 py-0.5 rounded-full bg-white/[0.04] text-[10px] text-zinc-500">امروز</span>
               </div>
 
+              <!-- User Command -->
+              <div class="flex justify-start">
+                <div class="rounded-2xl rounded-tr-sm bg-white/[0.08] border border-white/[0.08] px-3 py-1.5 text-[11.5px] text-zinc-100">
+                  ثبت آگهی جدید
+                  <div class="text-[9.5px] text-zinc-400 mt-0.5 text-left" dir="ltr">16:03</div>
+                </div>
+              </div>
+
               <!-- Bot Preview Message -->
               <div class="flex justify-end">
-                <div class="w-full max-w-[92%] space-y-1.5">
-                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3.5 text-xs text-zinc-300 space-y-2.5">
+                <div class="w-full max-w-[95%] space-y-1.5">
+                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3 text-[11.5px] text-zinc-300 space-y-2.5">
                     <div class="flex items-center justify-between">
                       <span class="font-semibold text-[#FAFAFA]">پیش‌نمایش آگهی شما</span>
                       <span dir="ltr" class="inline-block font-mono text-[10px] text-zinc-400">3 / 3</span>
                     </div>
 
-                    <div class="rounded-xl bg-[#09090B] border border-white/[0.06] p-2.5 space-y-1.5 text-[11px]">
+                    <div class="rounded-xl bg-[#09090B] border border-white/[0.06] p-2.5 space-y-1.5 text-[10.5px]">
                       <div class="flex items-center gap-2 pb-1.5 border-b border-white/[0.06]">
-                        <span class="w-7 h-7 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400">
+                        <span class="w-7 h-7 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-400 shrink-0">
                           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                         </span>
-                        <div>
-                          <div class="font-medium text-[#FAFAFA]">آیفون ۱۵ پرو — ۲۵۶ گیگ</div>
+                        <div class="min-w-0">
+                          <div class="font-medium text-[#FAFAFA] truncate">آیفون ۱۵ پرو — ۲۵۶ گیگ</div>
                           <div class="text-[10px] text-zinc-500">تصویر ضمیمه شد</div>
                         </div>
                       </div>
                       <div class="flex justify-between text-zinc-400">
-                        <span>وضعیت دستگاه:</span>
+                        <span>وضعیت:</span>
                         <span class="text-zinc-200">در حد نو • بدون خط</span>
                       </div>
                       <div class="flex justify-between text-zinc-400">
-                        <span>قیمت پیشنهادی:</span>
+                        <span>قیمت:</span>
                         <span class="text-[#FAFAFA] font-medium">۶۸,۵۰۰,۰۰۰ تومان</span>
                       </div>
                     </div>
 
-                    <div class="text-[10px] text-zinc-500 text-left" dir="ltr">16:05</div>
+                    <div class="text-[9.5px] text-zinc-500 text-left" dir="ltr">16:05</div>
                   </div>
 
                   <!-- Inline Buttons -->
                   <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-action="آگهی برای تایید ادمین ارسال شد" class="mockup-inline-btn col-span-2 py-2 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
+                    <button type="button" data-action="آگهی برای تایید ادمین ارسال شد" class="mockup-inline-btn col-span-2 py-2 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[10.5px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
                       تایید و ارسال به صف ادمین
                     </button>
-                    <button type="button" data-action="قیمت جدید را وارد کنید" class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[11px] text-zinc-300 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="قیمت جدید را وارد کنید" class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[10.5px] text-zinc-300 transition-all active:scale-[0.98]">
                       ویرایش قیمت
                     </button>
-                    <button type="button" data-action="عکس جدید را ارسال کنید" class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[11px] text-zinc-300 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="عکس جدید را ارسال کنید" class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[10.5px] text-zinc-300 transition-all active:scale-[0.98]">
                       تغییر تصویر
                     </button>
                   </div>
@@ -876,8 +1029,8 @@
 
               <!-- Status Confirmation -->
               <div class="flex justify-end">
-                <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] px-3.5 py-2 text-[11px] text-zinc-300 flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] px-3 py-2 text-[10.5px] text-zinc-300 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
                   <span>کد <span dir="ltr" class="inline-block font-mono text-zinc-200">#AD-408</span> تایید و در کانال منتشر شد.</span>
                 </div>
               </div>
@@ -887,7 +1040,6 @@
 
         admin: {
           title: 'پنل مدیریت ربات',
-          subtitle: 'دسترسی ادمین',
           html: `
             <div class="panel-enter space-y-3">
               <div class="flex justify-center">
@@ -896,15 +1048,15 @@
 
               <!-- Admin Command -->
               <div class="flex justify-start">
-                <div class="rounded-2xl rounded-tr-sm bg-white/[0.08] border border-white/[0.08] px-3.5 py-1.5 text-xs font-mono text-zinc-200">
+                <div class="rounded-2xl rounded-tr-sm bg-white/[0.08] border border-white/[0.08] px-3 py-1.5 text-xs font-mono text-zinc-200">
                   <span dir="ltr" class="inline-block">/admin</span>
                 </div>
               </div>
 
               <!-- Bot Admin Panel -->
               <div class="flex justify-end">
-                <div class="w-full max-w-[92%] space-y-1.5">
-                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3.5 text-xs text-zinc-300 space-y-2.5">
+                <div class="w-full max-w-[95%] space-y-1.5">
+                  <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] p-3 text-[11.5px] text-zinc-300 space-y-2.5">
                     <div class="flex items-center justify-between">
                       <span class="font-semibold text-[#FAFAFA]">آمار لحظه‌ای سیستم</span>
                       <span class="inline-flex items-center gap-1.5 text-[10px] text-zinc-400">
@@ -913,40 +1065,48 @@
                       </span>
                     </div>
 
-                    <div class="space-y-1.5 text-[11px] border-y border-white/[0.06] py-2.5">
-                      <div class="flex justify-between">
+                    <div class="space-y-1.5 text-[10.5px] border-y border-white/[0.06] py-2.5">
+                      <div class="flex justify-between gap-2">
                         <span class="text-zinc-400">کاربران فعال ربات</span>
-                        <span class="text-[#FAFAFA] font-medium">۱,۴۸۲ نفر</span>
+                        <span class="text-[#FAFAFA] font-medium shrink-0">۱,۴۸۲ نفر</span>
                       </div>
-                      <div class="flex justify-between">
+                      <div class="flex justify-between gap-2">
                         <span class="text-zinc-400">سفارش‌های تاییدشده امروز</span>
-                        <span class="text-[#FAFAFA] font-medium">۲۸ سفارش</span>
+                        <span class="text-[#FAFAFA] font-medium shrink-0">۲۸ سفارش</span>
                       </div>
-                      <div class="flex justify-between">
+                      <div class="flex justify-between gap-2">
                         <span class="text-zinc-400">فروش ۲۴ ساعت اخیر</span>
-                        <span class="text-[#FAFAFA] font-medium">۳۸,۴۰۰,۰۰۰ تومان</span>
+                        <span class="text-[#FAFAFA] font-medium shrink-0">۳۸,۴۰۰,۰۰۰ تومان</span>
                       </div>
-                      <div class="flex justify-between">
+                      <div class="flex justify-between gap-2">
                         <span class="text-zinc-400">فیش‌های در انتظار تایید</span>
-                        <span class="text-zinc-200 font-medium">۳ مورد</span>
+                        <span class="text-zinc-200 font-medium shrink-0">۳ مورد</span>
                       </div>
                     </div>
 
-                    <div class="text-[10px] text-zinc-500 text-left" dir="ltr">18:42</div>
+                    <div class="text-[9.5px] text-zinc-500 text-left" dir="ltr">18:42</div>
                   </div>
 
                   <!-- Inline Admin Controls -->
                   <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-action="نمایش ۳ فیش در انتظار تایید" class="mockup-inline-btn col-span-2 py-2 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
+                    <button type="button" data-action="نمایش ۳ فیش در انتظار تایید" class="mockup-inline-btn col-span-2 py-2 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-[10.5px] font-medium text-[#FAFAFA] transition-all active:scale-[0.98]">
                       بررسی فیش‌های در انتظار
                     </button>
-                    <button type="button" data-action="متن پیام همگانی را ارسال کنید" class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[11px] text-zinc-300 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="متن پیام همگانی را ارسال کنید" class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[10.5px] text-zinc-300 transition-all active:scale-[0.98]">
                       پیام همگانی
                     </button>
-                    <button type="button" data-action="لیست تیکت‌های باز نمایش داده شد" class="mockup-inline-btn py-2 px-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[11px] text-zinc-300 transition-all active:scale-[0.98]">
+                    <button type="button" data-action="لیست تیکت‌های باز نمایش داده شد" class="mockup-inline-btn py-2 px-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-[10.5px] text-zinc-300 transition-all active:scale-[0.98]">
                       تیکت‌های باز
                     </button>
                   </div>
+                </div>
+              </div>
+
+              <!-- Live Admin Alert -->
+              <div class="flex justify-end">
+                <div class="rounded-2xl rounded-tl-sm bg-[#141417] border border-white/[0.08] px-3 py-2 text-[10.5px] text-zinc-300 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+                  <span>سفارش جدید <span dir="ltr" class="inline-block font-mono text-zinc-200">#942</span> به مبلغ ۱,۳۶۰,۰۰۰ تومان ثبت شد.</span>
                 </div>
               </div>
             </div>
@@ -959,7 +1119,6 @@
       function renderMockupTab(tabKey) {
         const data = mockupTabsData[tabKey] || mockupTabsData.shop;
         botTitleEl.textContent = data.title;
-        botSubtitleEl.textContent = data.subtitle;
         chatViewport.innerHTML = data.html;
         feedbackTextEl.textContent = 'پیام یا دستور را بنویسید...';
 

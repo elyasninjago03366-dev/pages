@@ -754,7 +754,11 @@
               </div>
 
               <div id="breakdownContainer" class="hidden space-y-2.5 text-xs">
-                <ul id="selectedFeaturesList" class="space-y-2 max-h-44 overflow-y-auto pl-1"></ul>
+                <div class="flex items-center justify-between text-zinc-400 pb-2.5 border-b border-white/[0.07]">
+                  <span>هسته پایه و استقرار کلادفلر</span>
+                  <span class="text-zinc-200 font-medium shrink-0">۱۰۰,۰۰۰ تومان</span>
+                </div>
+                <ul id="selectedFeaturesList" class="space-y-2 max-h-40 overflow-y-auto pl-1"></ul>
               </div>
             </div>
 
@@ -1157,8 +1161,8 @@
       // ==========================================
       // 3. Price Estimator with Animated Counter
       // ==========================================
-      const BASE_MIN = 0;
-      const BASE_MAX = 0;
+      const BASE_MIN = 100000;
+      const BASE_MAX = 100000;
       const TELEGRAM_BASE_URL = 'https://t.me/elyasninjago';
 
       const checkboxes = Array.from(document.querySelectorAll('.feature-checkbox'));
@@ -1217,6 +1221,8 @@
             priceDisplay.textContent = '۰ تومان';
           } else if (Math.round(displayedMin) === 0 && Math.round(displayedMax) === 0) {
             priceDisplay.textContent = '۰ تومان';
+          } else if (Math.round(displayedMin) === Math.round(displayedMax)) {
+            priceDisplay.textContent = `${formatToman(displayedMin)} تومان`;
           } else {
             priceDisplay.textContent = `${formatToman(displayedMin)} تا ${formatToman(displayedMax)} تومان`;
           }
@@ -1313,7 +1319,8 @@
 
         const quoteMessage =
           `سلام الیاس عزیز، از طریق وب‌سایت برای سفارش ربات تلگرام پیام می‌دهم.\n\n` +
-          `امکانات انتخاب‌شده:\n${featureLines}\n\n` +
+          `امکانات انتخاب‌شده:\n${featureLines}\n` +
+          `• هسته پایه و استقرار کلادفلر (۱۰۰,۰۰۰ تومان)\n\n` +
           `برآورد هزینه محاسبه‌شده: ${exactRange}\n\n` +
           `ممنون می‌شوم برای جزئیات و زمان‌بندی راهنمایی بفرمایید.`;
 

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="description" content="elyasninjago — طراحی و توسعه ربات‌های سریع، مقیاس‌پذیر و اختصاصی تلگرام با میزبانی لبه Cloudflare Workers بدون قطعی." />
+  <title>elyasninjago | طراحی ربات‌های سریع و اختصاصی تلگرام</title>
+
+  <!-- Google Fonts: Vazirmatn & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060913;
+      color: #e2e8f0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle developer grid background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Isolate LTR technical strings inside RTL text */
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 20px 40px -20px rgba(34, 211, 238, 0.22);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Background Layers -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"></div>
+    <div class="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -left-32 w-[420px] h-[420px] bg-emerald-500/10 rounded-full blur-[130px]"></div>
+    <div class="absolute bottom-0 right-1/3 w-[460px] h-[360px] bg-sky-500/5 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/70 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 group-hover:border-cyan-300/60 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white ltr-inline">
+          elyas<span class="text-cyan-400">ninjago</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#showcase" class="hover:text-cyan-300 transition-colors">نمونه کارها</a>
+        <a href="#calculator" class="hover:text-cyan-300 transition-colors">ماشین‌حساب هزینه</a>
+        <a href="#process" class="hover:text-cyan-300 transition-colors">روند انجام کار</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-2.5">
+        <a href="#calculator" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80 transition-all">
+          برآورد قیمت
+        </a>
+        <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400 hover:brightness-110 shadow-lg shadow-cyan-500/15 transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>تلگرام</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 1. Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-medium">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span>آماده پذیرش پروژه • میزبانی ابری</span>
+            <span class="font-mono text-xs text-emerald-200 ltr-inline">Cloudflare Edge</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.35]">
+            <span class="font-mono text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-emerald-400 ltr-inline">elyasninjago</span>
+            <span class="text-slate-500 mx-1">—</span>
+            <span>طراحی ربات‌های سریع و اختصاصی تلگرام</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl">
+            ساخت ربات‌های هوشمند، فروشگاهی و اتوماسیون با معماری مدرن روی زیرساخت لبه
+            <span class="font-mono text-cyan-300 text-sm sm:text-base ltr-inline">Cloudflare Workers</span>؛
+            بدون نیاز به سرورهای پرهزینه، با آپتایم پایدار (<span class="font-mono text-emerald-300 text-sm ltr-inline">Zero Downtime</span>) و پاسخ‌گویی آنی در لحظه.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#calculator" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400 hover:brightness-110 shadow-xl shadow-cyan-500/20 transition-all active:scale-[0.98]">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span>محاسبه قیمت ربات</span>
+            </a>
+
+            <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-white glass-card hover:border-cyan-400/50 hover:bg-slate-800/70 transition-all active:scale-[0.98]">
+              <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>شروع گفتگو در تلگرام</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Metrics -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg border-t border-slate-800/80">
+            <div>
+              <div class="text-sm sm:text-base font-bold text-white font-mono ltr-inline">&lt; 30ms</div>
+              <div class="text-xs text-slate-400 mt-0.5">سرعت پاسخ وب‌هوک</div>
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold text-emerald-400 font-mono ltr-inline">99.99%</div>
+              <div class="text-xs text-slate-400 mt-0.5">پایداری بدون قطعی</div>
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold text-cyan-400">۱۰۰٪ اختصاصی</div>
+              <div class="text-xs text-slate-400 mt-0.5">متناسب با کسب‌وکار</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Technical Edge Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-2xl shadow-black/40 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+
+            <!-- Terminal Top Bar -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800/80">
+              <div class="flex items-center gap-1.5" dir="ltr">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400 ltr-inline">edge-bot.worker.ts</span>
+            </div>
+
+            <!-- Code / Telemetry Preview -->
+            <div class="py-4 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-300 space-y-2" dir="ltr">
+              <div class="text-slate-500">// Serverless Edge Telegram Webhook</div>
+              <div>
+                <span class="text-cyan-400">export default</span> {
+              </div>
+              <div class="pl-4">
+                <span class="text-emerald-300">async</span> fetch(request, env) {
+              </div>
+              <div class="pl-8">
+                <span class="text-slate-400">const</span> update = <span class="text-emerald-300">await</span> request.json();
+              </div>
+              <div class="pl-8">
+                <span class="text-slate-400">return</span> bot.handleUpdate(update, env);
+              </div>
+              <div class="pl-4">}</div>
+              <div>}</div>
+            </div>
+
+            <!-- Edge Status Footer -->
+            <div class="pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3">
+                <div class="text-slate-400 mb-1">وضعیت سرور لبه</div>
+                <div class="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>آنلاین و فعال</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-950/60 border border-slate-800/90 p-3">
+                <div class="text-slate-400 mb-1">هزینه نگهداری سرور</div>
+                <div class="text-cyan-300 font-semibold">بهینه و بدون VPS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Showcase Section -->
+    <section id="showcase" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block text-xs font-semibold text-cyan-400 tracking-wide mb-2">نمونه کارها و دموهای آماده</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ربات‌هایی که سرعت و نظم می‌آورند</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          هر سیستم بر اساس نیاز واقعی کسب‌وکار شما طراحی شده و پیش از تحویل نهایی با دمو زنده آزمایش می‌شود.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1: E-commerce & Management -->
+        <article class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                دمو فعال
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-white mb-2.5">ربات جامع فروشگاهی و مدیریت</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-5">
+              فروش خودکار در تلگرام با سبد خرید پویا، اعمال کد تخفیف
+              <code class="px-1.5 py-0.5 mx-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 font-mono text-xs ltr-inline">OFF20</code>،
+              ارسال و تایید تک‌کلیکی فیش واریزی توسط ادمین، تیکت پشتیبانی دوطرفه و مشاهده آمار فروش زنده.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">سبد خرید</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">کد تخفیف</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">تایید فیش ادمین</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">تیکت دوطرفه و آمار</span>
+            </div>
+          </div>
+
+          <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors group">
+            <span>تست ربات دمو</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800 group-hover:border-cyan-400/40 transition-colors ltr-inline">
+              @YourDemoBot
+            </span>
+          </a>
+        </article>
+
+        <!-- Card 2: Classifieds & Auto-Channel -->
+        <article class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                دمو فعال
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-white mb-2.5">ربات ثبت آگهی و انتشار خودکار در کانال</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-5">
+              فرآیند ویزاردی مرحله‌به‌مرحله برای دریافت عکس، مشخصات و قیمت آگهی از کاربران، ارسال پیش‌نمایش به پنل تایید ادمین و انتشار خودکار با قالب استاندارد در کانال تلگرام.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">ویزارد عکس و مشخصات</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">پنل تایید ادمین</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">ارسال خودکار به کانال</span>
+            </div>
+          </div>
+
+          <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-sm font-medium text-emerald-300 hover:text-emerald-200 transition-colors group">
+            <span>تست ربات دمو</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800 group-hover:border-emerald-400/40 transition-colors ltr-inline">
+              @YourDemoBot
+            </span>
+          </a>
+        </article>
+
+        <!-- Card 3: Smart & Automation Bots -->
+        <article class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-300">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-400/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                اتوماسیون هوشمند
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-white mb-2.5">ربات‌های اتوماسیون و هوشمند</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-5">
+              پشتیبانی خودکار ۲۴ ساعته، پاسخ دقیق به سوالات متداول کاربران، همگام‌سازی اطلاعات با وب‌سایت و اتصال مستقیم به سرویس‌های هوش مصنوعی و <span class="font-mono text-xs text-cyan-300 ltr-inline">API</span> اختصاصی شما.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">پشتیبانی خودکار</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">پاسخ به سوالات</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300">اتصال به API</span>
+            </div>
+          </div>
+
+          <a href="https://t.me/YourDemoBot" target="_blank" rel="noopener noreferrer" class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-sm font-medium text-sky-300 hover:text-sky-200 transition-colors group">
+            <span>تست ربات دمو</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-slate-800 group-hover:border-sky-400/40 transition-colors ltr-inline">
+              @YourDemoBot
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. Interactive Price Estimator -->
+    <section id="calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div>
+          <span class="inline-block text-xs font-semibold text-emerald-400 tracking-wide mb-2">شفافیت کامل پیش از شروع</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ماشین‌حساب آنلاین هزینه</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2">
+            امکانات مورد نیاز ربات خود را انتخاب کنید تا بازه هزینه و متن سفارش آماده در تلگرام برای شما ساخته شود.
+          </p>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 ml-1">انتخاب سریع:</span>
+          <button type="button" data-preset="shop" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800/80 hover:bg-cyan-500/15 text-slate-200 hover:text-cyan-300 border border-slate-700/80 hover:border-cyan-400/40 transition-all">
+            پکیج فروشگاهی
+          </button>
+          <button type="button" data-preset="ads" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800/80 hover:bg-emerald-500/15 text-slate-200 hover:text-emerald-300 border border-slate-700/80 hover:border-emerald-400/40 transition-all">
+            پکیج ثبت آگهی
+          </button>
+          <button type="button" data-preset="smart" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800/80 hover:bg-sky-500/15 text-slate-200 hover:text-sky-300 border border-slate-700/80 hover:border-sky-400/40 transition-all">
+            پکیج هوشمند API
+          </button>
+          <button type="button" id="clearAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-rose-300 bg-slate-900/60 border border-slate-800 hover:border-rose-400/30 transition-all">
+            پاک کردن
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Features Checklist (Right column in RTL) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="featuresContainer">
+
+          <!-- Feature 1 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="shop" data-label="فروشگاه و سبد خرید" data-min="2500000" data-max="3500000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">فروشگاه و سبد خرید</div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">مدیریت دسته‌بندی، سبد خرید، ثبت سفارش و تایید فیش</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۲,۵۰۰,۰۰۰ تا ۳,۵۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 2 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="discount" data-label="سیستم کد تخفیف" data-min="700000" data-max="1000000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">سیستم کد تخفیف</div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">ساخت کد درصدی/مبلغی با محدودیت تعداد و تاریخ انقضا</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۷۰۰,۰۰۰ تا ۱,۰۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 3 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="channel_ads" data-label="ثبت آگهی خودکار در کانال" data-min="1500000" data-max="2200000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">ثبت آگهی خودکار در کانال</div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">ویزارد گام‌به‌گام کاربر + صف تایید ادمین و انتشار در کانال</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۱,۵۰۰,۰۰۰ تا ۲,۲۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 4 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="ticket" data-label="تیکت پشتیبانی دوطرفه" data-min="1000000" data-max="1400000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">تیکت پشتیبانی دوطرفه</div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">گفتگوی مستقیم و ناشناس کاربر با ادمین از داخل ربات</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۱,۰۰۰,۰۰۰ تا ۱,۴۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 5 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="stats" data-label="پنل آمار و پیام همگانی" data-min="900000" data-max="1300000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">پنل آمار و پیام همگانی</div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">گزارش تعداد کاربران فعال، سفارش‌ها و ارسال پیام به همه اعضا</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۹۰۰,۰۰۰ تا ۱,۳۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 6 -->
+          <label class="cursor-pointer group relative block">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="ai_api" data-label="اتصال به هوش مصنوعی / API" data-min="1800000" data-max="2800000" />
+            <div class="glass-card rounded-2xl p-4 h-full flex flex-col justify-between transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">اتصال به هوش مصنوعی / <span class="font-mono text-xs ltr-inline">API</span></div>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">پاسخ‌گویی هوشمند یا اتصال مستقیم به وب‌سرویس و سایت شما</p>
+                </div>
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 text-xs font-medium text-cyan-300">
+                +۱,۸۰۰,۰۰۰ تا ۲,۸۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+          <!-- Feature 7 (Full width on sm grid) -->
+          <label class="cursor-pointer group relative block sm:col-span-2">
+            <input type="checkbox" class="feature-checkbox sr-only peer" data-id="payment" data-label="اتصال به درگاه پرداخت" data-min="1200000" data-max="1800000" />
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all peer-checked:border-cyan-400/60 peer-checked:bg-cyan-500/[0.08] peer-checked:shadow-[0_0_25px_-10px_rgba(34,211,238,0.4)] hover:border-slate-600">
+              <div class="flex items-start gap-3">
+                <span class="check-box w-5 h-5 rounded-md border border-slate-600 bg-slate-900/90 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-950 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-white">اتصال به درگاه پرداخت</div>
+                  <p class="text-xs text-slate-400 mt-1">پرداخت آنلاین ریالی (زرین‌پال، زیبال و...) یا درگاه ارزی همراه با تایید خودکار تراکنش</p>
+                </div>
+              </div>
+              <div class="text-xs font-medium text-cyan-300 shrink-0 pr-8 sm:pr-0">
+                +۱,۲۰۰,۰۰۰ تا ۱,۸۰۰,۰۰۰ تومان
+              </div>
+            </div>
+          </label>
+
+        </div>
+
+        <!-- Sticky Summary Panel (Left column in RTL) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="glass-card rounded-3xl p-6 border-cyan-400/20 shadow-2xl shadow-black/40 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"></div>
+
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="text-lg font-bold text-white">پیش‌فاکتور تخمینی</h3>
+              <span id="selectedCountBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                ۰ مورد انتخاب‌شده
+              </span>
+            </div>
+
+            <!-- Selected Features List -->
+            <div class="rounded-2xl bg-slate-950/60 border border-slate-800/80 p-4 mb-5">
+              <div id="emptyStateNote" class="text-xs sm:text-sm text-slate-400 leading-relaxed text-center py-2">
+                برای محاسبه قیمت، یک یا چند قابلیت را از لیست کنار انتخاب کنید.
+              </div>
+
+              <div id="breakdownContainer" class="hidden space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-400 pb-2 border-b border-slate-800/80">
+                  <span>هسته پایه، کلادفلر و پنل اولیه</span>
+                  <span class="text-slate-200 font-medium">۱,۵۰۰,۰۰۰ تا ۲,۰۰۰,۰۰۰</span>
+                </div>
+                <ul id="selectedFeaturesList" class="space-y-1.5 text-slate-300 max-h-40 overflow-y-auto pl-1"></ul>
+              </div>
+            </div>
+
+            <!-- Price Range Output -->
+            <div class="mb-6">
+              <div class="text-xs text-slate-400 mb-1.5">بازه سرمایه‌گذاری تخمینی پروژه:</div>
+              <div id="priceDisplay" class="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 to-emerald-300 leading-snug">
+                ۰ تومان
+              </div>
+              <div id="deliveryEstimate" class="text-xs text-slate-400 mt-1.5 hidden">
+                زمان تحویل تقریبی: <span id="deliveryDays" class="text-slate-200 font-medium"></span>
+              </div>
+            </div>
+
+            <!-- Dynamic Telegram CTA -->
+            <div class="space-y-2.5">
+              <a id="telegramOrderLink" href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400 hover:brightness-110 shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>ارسال جزئیات سفارش در تلگرام</span>
+              </a>
+
+              <button type="button" id="copyQuoteBtn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-all">
+                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyQuoteText">کپی متن خلاصه سفارش</span>
+              </button>
+            </div>
+
+            <p class="text-[11px] text-slate-500 mt-4 leading-relaxed text-center">
+              مبلغ نهایی پس از بررسی دقیق جزئیات فنی شما در جلسه مشاوره رایگان مشخص می‌شود.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- 4. Simple 3-Step Process -->
+    <section id="process" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-semibold text-cyan-400 tracking-wide mb-2">مسیر شفاف از ایده تا اجرا</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">روند انجام کار</h2>
+        <p class="text-sm sm:text-base text-slate-400 mt-2">
+          بدون پیچیدگی‌های اضافه؛ در سه گام مشخص ربات اختصاصی خود را تحویل بگیرید.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+
+        <!-- Step 1 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6 relative">
+          <div class="flex items-center justify-between mb-5">
+            <span class="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-emerald-400 ltr-inline">01</span>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">مشاوره و دمو</h3>
+          <p class="text-sm text-slate-300/90 leading-relaxed">
+            نیازهای کسب‌وکار شما را بررسی می‌کنیم، دموهای مرتبط را در تلگرام تست می‌کنید و زمان و هزینه دقیق نهایی می‌شود.
+          </p>
+          <!-- Desktop RTL Arrow -->
+          <div class="hidden md:flex absolute top-1/2 -left-4 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-900 border border-slate-700 items-center justify-center text-cyan-400 shadow-md">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6 relative">
+          <div class="flex items-center justify-between mb-5">
+            <span class="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-emerald-400 ltr-inline">02</span>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">پیاده‌سازی و تست زنده</h3>
+          <p class="text-sm text-slate-300/90 leading-relaxed">
+            توسعه کدنویسی تمیز، راه‌اندازی روی شبکه لبه کلادفلر و آزمایش واقعی تمام بخش‌ها توسط خود شما پیش از انتشار.
+          </p>
+          <!-- Desktop RTL Arrow -->
+          <div class="hidden md:flex absolute top-1/2 -left-4 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-900 border border-slate-700 items-center justify-center text-emerald-400 shadow-md">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <span class="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-emerald-400 ltr-inline">03</span>
+            <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-300">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">تحویل و پشتیبانی</h3>
+          <p class="text-sm text-slate-300/90 leading-relaxed">
+            تحویل ربات و دسترسی‌های کامل، آموزش استفاده از پنل مدیریت و پشتیبانی فنی مطمئن در ادامه مسیر رشد کسب‌وکار.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. Clean Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3 text-slate-300">
+        <span class="text-slate-400">ارتباط مستقیم در تلگرام:</span>
+        <a href="https://t.me/elyasninjago" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-cyan-400 hover:text-cyan-300 transition-colors ltr-inline">
+          @elyasninjago
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400/90"></span>
+        <span class="font-mono ltr-inline">Hosted on Cloudflare Edge</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Quote Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const BASE_MIN = 1500000;
+      const BASE_MAX = 2000000;
+      const TELEGRAM_BASE_URL = 'https://t.me/elyasninjago';
+
+      const checkboxes = Array.from(document.querySelectorAll('.feature-checkbox'));
+      const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+      const clearAllBtn = document.getElementById('clearAllBtn');
+
+      const selectedCountBadge = document.getElementById('selectedCountBadge');
+      const emptyStateNote = document.getElementById('emptyStateNote');
+      const breakdownContainer = document.getElementById('breakdownContainer');
+      const selectedFeaturesList = document.getElementById('selectedFeaturesList');
+      const priceDisplay = document.getElementById('priceDisplay');
+      const deliveryEstimate = document.getElementById('deliveryEstimate');
+      const deliveryDays = document.getElementById('deliveryDays');
+      const telegramOrderLink = document.getElementById('telegramOrderLink');
+      const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+      const copyQuoteText = document.getElementById('copyQuoteText');
+
+      const presets = {
+        shop: ['shop', 'discount', 'ticket', 'payment'],
+        ads: ['channel_ads', 'stats'],
+        smart: ['ai_api', 'ticket', 'stats']
+      };
+
+      let currentQuoteMessage = '';
+
+      function toPersianDigits(str) {
+        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(str).replace(/\d/g, (d) => persianDigits[Number(d)]);
+      }
+
+      function formatToman(amount) {
+        const formatted = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return toPersianDigits(formatted);
+      }
+
+      function updateCheckboxVisual(checkbox) {
+        const card = checkbox.nextElementSibling;
+        const box = card.querySelector('.check-box');
+        const checkIcon = box.querySelector('svg');
+
+        if (checkbox.checked) {
+          box.classList.add('bg-cyan-400', 'border-cyan-400');
+          box.classList.remove('bg-slate-900/90', 'border-slate-600');
+          checkIcon.classList.remove('opacity-0');
+        } else {
+          box.classList.remove('bg-cyan-400', 'border-cyan-400');
+          box.classList.add('bg-slate-900/90', 'border-slate-600');
+          checkIcon.classList.add('opacity-0');
+        }
+      }
+
+      function recalculateQuote() {
+        const selected = checkboxes.filter((cb) => cb.checked);
+        const count = selected.length;
+
+        checkboxes.forEach(updateCheckboxVisual);
+        selectedCountBadge.textContent = `${toPersianDigits(count)} مورد انتخاب‌شده`;
+
+        if (count === 0) {
+          selectedCountBadge.classList.remove('bg-cyan-500/15', 'text-cyan-300', 'border-cyan-400/30');
+          selectedCountBadge.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
+
+          emptyStateNote.classList.remove('hidden');
+          breakdownContainer.classList.add('hidden');
+          selectedFeaturesList.innerHTML = '';
+          priceDisplay.textContent = '۰ تومان';
+          deliveryEstimate.classList.add('hidden');
+
+          currentQuoteMessage =
+            'سلام الیاس عزیز! 👋\n' +
+            'از طریق وب‌سایت برای مشاوره و سفارش طراحی ربات اختصاصی تلگرام پیام می‌دم.';
+
+          telegramOrderLink.href = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(currentQuoteMessage)}`;
+          return;
+        }
+
+        selectedCountBadge.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
+        selectedCountBadge.classList.add('bg-cyan-500/15', 'text-cyan-300', 'border-cyan-400/30');
+
+        emptyStateNote.classList.add('hidden');
+        breakdownContainer.classList.remove('hidden');
+        deliveryEstimate.classList.remove('hidden');
+
+        let totalMin = BASE_MIN;
+        let totalMax = BASE_MAX;
+        const selectedLabels = [];
+
+        selectedFeaturesList.innerHTML = '';
+
+        selected.forEach((cb) => {
+          const min = Number(cb.dataset.min) || 0;
+          const max = Number(cb.dataset.max) || 0;
+          const label = cb.dataset.label || '';
+
+          totalMin += min;
+          totalMax += max;
+          selectedLabels.push(label);
+
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 text-xs';
+          li.innerHTML = `
+            <span class="flex items-center gap-1.5 text-slate-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+              <span>${label}</span>
+            </span>
+            <span class="text-slate-400 shrink-0">${formatToman(min)} تا ${formatToman(max)}</span>
+          `;
+          selectedFeaturesList.appendChild(li);
+        });
+
+        const formattedRange = `${formatToman(totalMin)} تا ${formatToman(totalMax)} تومان`;
+        priceDisplay.textContent = formattedRange;
+
+        // Estimate delivery window based on complexity
+        const minDays = Math.max(3, count + 2);
+        const maxDays = minDays + (count >= 4 ? 4 : 2);
+        deliveryDays.textContent = `${toPersianDigits(minDays)} تا ${toPersianDigits(maxDays)} روز کاری`;
+
+        const featureLines = selectedLabels.map((item) => `• ${item}`).join('\n');
+        currentQuoteMessage =
+          `سلام الیاس عزیز! 👋\n` +
+          `از طریق وب‌سایت برای سفارش ربات تلگرام پیام می‌دم.\n\n` +
+          `✅ امکانات انتخاب‌شده:\n${featureLines}\n\n` +
+          `💰 بازه قیمت تخمینی: ${formattedRange}\n\n` +
+          `ممنون می‌شم برای جزئیات بیشتر و دمو راهنمایی بفرمایید.`;
+
+        telegramOrderLink.href = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(currentQuoteMessage)}`;
+      }
+
+      // Checkbox change listeners
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', recalculateQuote);
+      });
+
+      // Preset buttons
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const presetKey = btn.dataset.preset;
+          const targetIds = presets[presetKey] || [];
+          checkboxes.forEach((cb) => {
+            cb.checked = targetIds.includes(cb.dataset.id);
+          });
+          recalculateQuote();
+        });
+      });
+
+      // Clear all button
+      clearAllBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        recalculateQuote();
+      });
+
+      // Copy quote text utility
+      copyQuoteBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentQuoteMessage);
+          copyQuoteText.textContent = 'متن سفارش کپی شد ✓';
+          copyQuoteBtn.classList.add('text-emerald-300', 'border-emerald-400/40');
+          setTimeout(() => {
+            copyQuoteText.textContent = 'کپی متن خلاصه سفارش';
+            copyQuoteBtn.classList.remove('text-emerald-300', 'border-emerald-400/40');
+          }, 2200);
+        } catch (err) {
+          copyQuoteText.textContent = 'برای کپی دستی از دکمه تلگرام استفاده کنید';
+          setTimeout(() => {
+            copyQuoteText.textContent = 'کپی متن خلاصه سفارش';
+          }, 2200);
+        }
+      });
+
+      // Initial render
+      recalculateQuote();
+    });
+  </script>
+</body>
+</html>
